@@ -15,7 +15,7 @@
    COLOUR apricot-to-coral field, espresso ink, deep teal as the cool counterweight, warm white below
    TYPE   Fraunces light for display, Manrope for text
    LAYOUT hero a near-full screen of colour: title top-left, thread across the lower half; work as two calm cards; one teal statement band */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#FFF8F2,#1A1310);--ink:light-dark(#2B1B14,#F6EAE1);--muted:light-dark(#7C6459,#BBA597);
 --line:light-dark(#F0DFD3,#36281F);--soft:light-dark(#FCEDE3,#241A15);--surf:light-dark(#FFFFFF,#22191500);--card:light-dark(#FFFFFF,#231A16);
 --coral:#F26B45;--coral-ink:light-dark(#BE441D,#FF9573);--peach:light-dark(#FFE1D1,#3A231A);
@@ -24,7 +24,6 @@
 --bad:light-dark(#D0402F,#FF7B6B);--bad-soft:light-dark(#FCE5E1,#35191A);
 --hero:light-dark(linear-gradient(165deg,#FFE3D0 0%,#FFC2A3 45%,#F7906C 100%),linear-gradient(165deg,#2A1914 0%,#4A2519 55%,#6E3020 100%));
 --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
@@ -867,8 +866,8 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
 <script>
 {
   const root = document.documentElement;
-  let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { const m = localStorage.getItem('motion'); if (m) reduce = m === '0'; } catch (e) {}
+  // motion always starts playing; the pause button only lasts for the current visit
+  let reduce = false;
   root.classList.toggle('still', reduce);
 
   const btn = document.getElementById('notesBtn');
@@ -969,7 +968,6 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
   };
   mb.addEventListener('click', () => {
     reduce = !reduce;
-    try { localStorage.setItem('motion', reduce ? '0' : '1'); } catch (e) {}
     if (!reduce) t0 = null;
     syncMotion();
     drawThread();
