@@ -118,6 +118,25 @@ a{color:var(--coral-ink)}
 .tag.new{background:light-dark(#FBE1DD,#3A1A17);color:light-dark(#A3261D,#FF8E80)}
 .tag.new::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .pc.feat{grid-column:1/-1}
+.pc.wip{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,44px);margin-top:clamp(4px,1vw,12px);cursor:default}
+.pc.wip .vis{aspect-ratio:5/4;background:linear-gradient(160deg,light-dark(#EEEAF8,#1E1A2C),light-dark(#CFC6EC,#36305A))}
+.pc.wip:hover .vis{transform:none}.pc.wip:hover .vis>*{transform:none}
+.pc.wip .txt{display:grid;gap:16px;align-content:center}
+.tag.wipt{background:transparent;color:var(--ink);border:1.5px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.moments{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:46ch}
+.moments li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--muted)}
+.moments li b{color:var(--ink);font-weight:600}
+.moments li i{font:500 13px/26px var(--sans);font-style:normal;text-align:center;width:26px;height:26px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink)}
+.wipnote{font-size:14.5px;color:var(--muted);border-left:2px solid light-dark(#7A6CC0,#A99CF0);padding-left:12px;max-width:46ch}
+.drv{width:226px;max-width:78%;border:7px solid light-dark(#2B1B14,#4A3A31);border-radius:34px;background:light-dark(#17131F,#0F0C16);color:#F3EEFF;padding:14px 14px 18px;display:grid;gap:12px;font-size:12.5px;box-shadow:0 30px 60px -30px rgb(40 20 80/.5)}
+.drv .seg{display:flex;gap:4px}.drv .seg span{flex:1;text-align:center;font:600 10px/1 var(--sans);padding:6px 0;border-radius:999px;background:rgb(255 255 255/.08);color:rgb(243 238 255/.6)}
+.drv .seg span.on{background:#B7A8FF;color:#17131F}
+.drv .big{font:400 30px/1.05 var(--serif);letter-spacing:-.01em}
+.drv .big small{display:block;font:500 11.5px/1.4 var(--sans);color:rgb(243 238 255/.65);margin-top:6px;letter-spacing:0}
+.drv svg{width:100%;height:auto;display:block}
+.drv .say{display:flex;gap:8px;align-items:center;font-size:11.5px;color:rgb(243 238 255/.75);background:rgb(255 255 255/.06);border-radius:12px;padding:9px 10px}
+.drv .say i{display:flex;gap:2px;align-items:center;height:12px}.drv .say i u{width:2px;background:#B7A8FF;border-radius:2px;text-decoration:none}
+@media(max-width:760px){.pc.wip{grid-template-columns:minmax(0,1fr)}.pc.wip .vis{aspect-ratio:auto;padding:32px 0}}
 .pc.feat .vis{aspect-ratio:16/8;background:linear-gradient(160deg,light-dark(#FDE9E4,#3A1C17),light-dark(#F2B9AC,#5A241C))}
 .pc.feat .vis img{width:86%;height:auto;border-radius:14px;box-shadow:0 34px 60px -30px rgb(80 20 10/.5);display:block}
 .pc.feat h3{font-size:clamp(32px,3.6vw,46px)}
@@ -352,7 +371,7 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
       <p class="sub">Segun · Product and service designer</p>
       <p class="note">Thanks for doing this. I've done UX-adjacent work for about six years without the title, and I'd value your read on where I stand. I'll show two projects: one shipped and in daily use, one that taught me how to design around uncertainty.</p>
     </div>
-    <div class="thread" id="thread"><svg id="threadSvg" role="img" aria-label="A path through Segun's projects: SODO Chute Ecosystem, then Profence Tracker, then ProFence 3D, then a dotted stop for the next project."></svg></div>
+    <div class="thread" id="thread"><svg id="threadSvg" role="img" aria-label="A path through Segun's projects: SODO Chute Ecosystem, then Profence Tracker, then ProFence 3D, then a dotted stop for Crossing Advisor, in progress."></svg></div>
     <div class="wrap hero-foot">
       <span class="small" style="color:color-mix(in srgb,var(--ink) 70%,transparent)">Each stop on the path is a project. Pick one to begin.</span>
       <span class="acts"><button class="mbtn" id="motionBtn" type="button" aria-pressed="true"><i aria-hidden="true">❚❚</i><span>Pause motion</span></button><a href="#work" id="toWork"><i aria-hidden="true">↓</i>Selected work</a></span>
@@ -402,6 +421,27 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
         <p>A fence contractor's whole job in one app: design in 3D on the real property, quote, book the crew, request locates and get paid.</p>
         <div class="stats"><span><b>1</b>drawing drives everything</span><span><b>205</b>automated checks</span></div>
       </a>
+      <div class="pc wip" id="crossing">
+        <div class="vis" aria-hidden="true">
+          <div class="drv">
+            <div class="seg"><span class="on">Before</span><span>Approach</span><span>After</span></div>
+            <div class="big">Leave in 4 min<small>The train clears your crossing just before you reach it.</small></div>
+            <svg viewBox="0 0 200 70"><path d="M8 58 C60 58 70 14 120 14 S170 40 192 40" fill="none" stroke="#B7A8FF" stroke-width="3" stroke-linecap="round"/><path d="M128 2 L112 30" stroke="rgb(243 238 255/.45)" stroke-width="5" stroke-dasharray="2 3"/><circle cx="8" cy="58" r="5" fill="#F3EEFF"/><circle cx="192" cy="40" r="5" fill="none" stroke="#F3EEFF" stroke-width="2"/><circle cx="120" cy="14" r="4" fill="#17131F" stroke="#B7A8FF" stroke-width="2"/></svg>
+            <div class="say"><i><u style="height:5px"></u><u style="height:11px"></u><u style="height:7px"></u><u style="height:12px"></u><u style="height:4px"></u></i>“Wait four minutes, then go. The train will have cleared.”</div>
+          </div>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="tag wipt">In progress</span><span class="tag">HCI</span><span class="tag">Speculative</span></div>
+          <h3>Crossing Advisor</h3>
+          <p>Drivers lose minutes at level train crossings they could have timed. A companion that reads live transit schedules and traffic to tell you when to leave and which crossing to take.</p>
+          <ul class="moments">
+            <li><i>1</i><span><b>Before you leave.</b> One answer: leave now, or wait a few minutes.</span></li>
+            <li><i>2</i><span><b>On the approach.</b> Short spoken prompts, so your eyes stay on the road.</span></li>
+            <li><i>3</i><span><b>After the trip.</b> Did the advice hold? That feedback tunes the next one.</span></li>
+          </ul>
+          <p class="wipnote">Field-testing a working prototype on a real commute. The full case study comes once there's evidence.</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -411,7 +451,7 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
       <p class="note">Questions to ask at the end: Based on these, what level would you place me at, and what's the biggest gap? Which decision here was weakest, and how would you have approached it? What would a mid-level Google UX portfolio have that this one doesn't?</p>
     </div>
   </div>
-  <footer class="foot"><div class="wrap"><span>Segun · Product and service design</span><span><a href="#sodo">SODO Chute</a><a href="#profence">Profence Tracker</a><a href="https://profence-tracker.vercel.app" target="_blank" rel="noopener">Live app ↗</a></span></div></footer>
+  <footer class="foot"><div class="wrap"><span>Segun · Product and service design</span><span><a href="#sodo">SODO Chute</a><a href="#profence">Profence Tracker</a><a href="https://profence-tracker.netlify.app" target="_blank" rel="noopener">Live app ↗</a></span></div></footer>
 </section>
 
 <!-- PROFENCE -->
@@ -437,7 +477,7 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
       <div><dt>Timeline</dt><dd>Nov 2026, v1 in a day</dd></div>
       <div><dt>Role</dt><dd>Designer and product owner, and one of its users. Built with AI</dd></div>
       <div><dt>Users</dt><dd>Yard team on phones, office staff on desktops</dd></div>
-      <div><dt>Status</dt><dd><a href="https://profence-tracker.vercel.app" target="_blank" rel="noopener">Live app ↗</a></dd></div>
+      <div><dt>Status</dt><dd><a href="https://profence-tracker.netlify.app" target="_blank" rel="noopener">Live app ↗</a></dd></div>
     </dl>
     <div class="story">
       <div><h4>The problem</h4><p>Where an order sat lived in one person's memory. Finding it could take hours or days.</p></div>
@@ -851,6 +891,12 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
   // Hero thread: a walked path past order pins, ending at the chute light
   const th = document.getElementById('thread');
   const ts = document.getElementById('threadSvg');
+  ts.addEventListener('click', e => {
+    const a = e.target.closest('.nextstop');
+    if (!a) return;
+    e.preventDefault();
+    document.getElementById('crossing').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
   // The journey: one stop per project. Add a project here and the path grows.
   const PROJECTS = [
     { name: 'SODO Chute', kind: 'Service design · Field-tested', href: '#sodo', c: '#1E5E5A' },
@@ -898,11 +944,13 @@ figcaption b{display:block;color:var(--ink);font:500 19px/1.3 var(--serif)}
       if (!narrow) s += '<text class="kd" x="' + lx + '" y="' + (ly + 19) + '" text-anchor="' + anchor + '">' + p.kind + '</text>';
       s += '</g></a>';
     });
-    s += '<g class="pop" style="' + dl(START + DRAW + .5) + '">';
+    s += '<a href="#crossing" class="stop nextstop" aria-label="Crossing Advisor, in progress"><g class="pop" style="' + dl(START + DRAW + .5) + '">';
     s += '<g class="lamp" style="transform-origin:' + next.X + 'px ' + next.Y + 'px"><circle cx="' + next.X + '" cy="' + next.Y + '" r="20" style="fill:var(--ink);opacity:.12"/></g>';
     s += '<circle cx="' + next.X + '" cy="' + next.Y + '" r="10" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.7"/>';
-    s += '<text class="kd" x="' + next.X + '" y="' + (next.Y + (next.Y < H * .5 ? -30 : 40)) + '" text-anchor="' + (narrow ? 'end' : 'middle') + '" dx="' + (narrow ? 12 : 0) + '">Next project</text>';
-    s += '</g>';
+    const nUp = next.Y < H * .5, nA = 'end', nDx = 12, nY = next.Y + (nUp ? -46 : 44);
+    s += '<text class="nm" x="' + next.X + '" y="' + nY + '" text-anchor="' + nA + '" dx="' + nDx + '"' + (narrow ? ' style="font-size:16px"' : '') + '>Crossing Advisor</text>';
+    if (!narrow) s += '<text class="kd" x="' + next.X + '" y="' + (nY + 19) + '" text-anchor="' + nA + '" dx="' + nDx + '">In progress</text>';
+    s += '</g></a>';
     if (!reduce) {
       const b0 = START + DRAW + .4;
       [[5.5, 1, 0], [4, .45, .18], [3, .22, .36]].forEach(c => {
